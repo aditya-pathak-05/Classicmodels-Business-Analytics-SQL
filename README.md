@@ -158,7 +158,7 @@ Calculate the total **billed revenue** per customer from `orderdetails` (`quanti
 Rank all **7 product lines** by **total revenue generated**, **total units sold**, and **total actual profit** (`(priceEach - buyPrice) * quantityOrdered`) to identify the core revenue engines, margin leaders, and weakest-performing categories.
 
 #### Visual Analysis
-![Product Line Revenue, Profit, and Margin](Assets\q6_product_line_performance.png)
+![Product Line Revenue, Profit, and Margin](Assets/q6_product_line_performance.png)
 
 *(Left: Total revenue share across all 7 product lines. Right: Total actual profit alongside gross profit margin percentage, highlighting Classic Cars as the primary engine and Motorcycles as the margin leader.)*
 

@@ -1,0 +1,94 @@
+/*
+Customer Segmentation (RFM / Spend Tiers): 
+Categorize customers into 'VIP' (total spend > $100,000), 
+'Regular' ($50,000 – $100,000), and 'Low Value' (< $50,000)
+using CASE WHEN. How many customers fall into each tier,
+and what percentage of total company revenue does each tier generate?
+*/
+WITH OS AS(
+    SELECT 
+        O.CUSTOMERNUMBER AS `CUSTOMER ID`,
+        ROUND(SUM(OD.QUANTITYORDERED * OD.PRICEEACH)) AS `TOTAL SPEND`
+    FROM 
+        ORDERS AS O
+    INNER JOIN 
+        orderdetails AS OD ON O.orderNumber=OD.orderNumber
+    WHERE
+        O.status<> 'Cancelled'
+    GROUP BY
+        O.customerNumber
+),
+CATCOUNT AS(
+    SELECT 
+        OS.`CUSTOMER ID` AS `CUSTOMER NUMBER`,
+        OS.`TOTAL SPEND` AS `TOTAL SPEND`,
+        CASE 
+        WHEN `TOTAL SPEND`>100000 THEN 'VIP'
+        WHEN `TOTAL SPEND` BETWEEN 50000 AND 100000 THEN 'REGULAR'
+        WHEN `TOTAL SPEND` BETWEEN 1 AND 49999.99 THEN 'LOW VALUE'
+        ELSE 'NO SPEND'
+        END AS `CATEGORY`
+    FROM 
+        OS
+    ORDER BY
+        `TOTAL SPEND` DESC
+)
+SELECT 
+    OS.`CUSTOMER ID` AS `CUSTOMER NUMBER`,
+    OS.`TOTAL SPEND` AS `TOTAL SPEND`,
+    CASE 
+    WHEN `TOTAL SPEND`>100000 THEN 'VIP'
+    WHEN `TOTAL SPEND` BETWEEN 50000 AND 100000 THEN 'REGULAR'
+    WHEN `TOTAL SPEND` BETWEEN 1 AND 49999.99 THEN 'LOW VALUE'
+    ELSE 'NO SPEND'
+    END AS `CATEGORY`
+FROM 
+    OS
+ORDER BY
+    `TOTAL SPEND` DESC;
+
+
+WITH OS2 AS(
+    SELECT 
+        O.CUSTOMERNUMBER AS `CUSTOMER ID`,
+        ROUND(SUM(OD.QUANTITYORDERED * OD.PRICEEACH)) AS `TOTAL SPEND`
+    FROM 
+        ORDERS AS O
+    INNER JOIN 
+        orderdetails AS OD ON O.orderNumber=OD.orderNumber
+    WHERE
+        O.status<> 'Cancelled'
+    GROUP BY
+        O.customerNumber
+),
+CATCOUNT2 AS(
+    SELECT 
+        OS2.`CUSTOMER ID` AS `CN`,
+        OS2.`TOTAL SPEND` AS `TS`,
+        CASE 
+        WHEN `TOTAL SPEND`>100000 THEN 'VIP'
+        WHEN `TOTAL SPEND` BETWEEN 50000 AND 100000 THEN 'REGULAR'
+        WHEN `TOTAL SPEND` BETWEEN 1 AND 49999.99 THEN 'LOW VALUE'
+        ELSE 'NO SPEND'
+        END AS `CAT`
+    FROM 
+        OS2
+    ORDER BY
+        `TOTAL SPEND` DESC
+)
+
+SELECT
+    CATCOUNT2.`CAT` AS `CATEGORY`,
+    COUNT(CATCOUNT2.`CAT`) AS `NUMBER OF CUSTOMERS`,
+    SUM(CATCOUNT2.`TS`) AS `TOTAL REVENUE GENERATED`,
+    ROUND(((SUM(CATCOUNT2.`TS`)/SUM(SUM(CATCOUNT2.`TS`))OVER ())*100)) AS `PERCENTAGE CONTRIBUTION`
+FROM
+    CATCOUNT2
+GROUP BY
+    `CATEGORY`
+ORDER BY
+    `PERCENTAGE CONTRIBUTION` DESC;
+
+
+
+

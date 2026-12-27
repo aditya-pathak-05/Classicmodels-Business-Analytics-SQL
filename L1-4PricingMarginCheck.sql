@@ -1,0 +1,63 @@
+/*
+Pricing Margin Check: Calculate the profit margin percentage 
+((MSRP - buyPrice) / MSRP) * 100 for every product. 
+Which 5 products have the highest markup, 
+and which 5 have the lowest?
+*/
+
+WITH `PRICING MARGIN CHECK` AS(
+    SELECT 
+        PRODUCTCODE AS `PRODUCT ID`,
+        PRODUCTNAME AS `PRODUCT NAME`,
+        ROUND(((MSRP - BUYPRICE)/ MSRP) * 100) AS `MARGIN PERCENTAGE`
+    FROM
+        products
+    ORDER BY
+        `MARGIN PERCENTAGE` DESC
+)
+
+
+-- ALL PRODUCTS
+SELECT * 
+FROM
+    `PRICING MARGIN CHECK`;
+
+WITH `PRICING MARGIN CHECK` AS(
+    SELECT 
+        PRODUCTCODE AS `PRODUCT ID`,
+        PRODUCTNAME AS `PRODUCT NAME`,
+        ROUND(((MSRP - BUYPRICE)/ MSRP) * 100) AS `MARGIN PERCENTAGE`
+    FROM
+        products
+    ORDER BY
+        `MARGIN PERCENTAGE` DESC
+)
+
+-- HIGHEST 5
+SELECT *
+FROM 
+    `PRICING MARGIN CHECK`
+LIMIT 5;
+
+WITH `PRICING MARGIN CHECK` AS(
+    SELECT 
+        PRODUCTCODE AS `PRODUCT ID`,
+        PRODUCTNAME AS `PRODUCT NAME`,
+        ROUND(((MSRP - BUYPRICE)/ MSRP) * 100) AS `MARGIN PERCENTAGE`
+    FROM
+        products
+    ORDER BY
+        `MARGIN PERCENTAGE` DESC
+)
+
+-- LOWEST 5
+SELECT *
+FROM 
+    `PRICING MARGIN CHECK`
+ORDER BY
+    `MARGIN PERCENTAGE` ASC
+LIMIT 5;
+
+
+
+

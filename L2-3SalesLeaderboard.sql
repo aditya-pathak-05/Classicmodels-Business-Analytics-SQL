@@ -1,0 +1,38 @@
+/*
+Sales Rep Leaderboard: Which sales reps
+generated the highest total sales revenue?
+*/
+
+WITH CI AS(
+    SELECT 
+        O.CUSTOMERNUMBER AS `CUSTOMER NUMBER`,
+        SUM(OD.QUANTITYORDERED * OD.PRICEEACH) AS `TOTAL SALES`
+    FROM
+        ORDERS AS O
+    INNER JOIN
+        ORDERDETAILS AS OD ON O.ORDERNUMBER = OD.ORDERNUMBER
+    WHERE 
+        O.status <> 'Cancelled'
+    GROUP BY
+        CUSTOMERNUMBER
+)
+SELECT
+    E.employeeNumber AS `EMPLOYEE NUMBER`,
+    CONCAT(E.FIRSTNAME, ' ', E.LASTNAME) AS `EMPLOYEE NAME`,
+    COALESCE(SUM(CI.`TOTAL SALES`), 0) AS `TOTAL SALES REVENUE`
+FROM 
+    EMPLOYEES AS E
+LEFT JOIN 
+    CUSTOMERS AS C ON C.salesRepEmployeeNumber = E.EMPLOYEENUMBER
+LEFT JOIN
+    CI ON CI.`CUSTOMER NUMBER` = C.customerNumber
+WHERE 
+    E.jobTitle = 'Sales Rep'
+GROUP BY
+    `EMPLOYEE NUMBER`,
+    `EMPLOYEE NAME`
+
+ORDER BY
+    `TOTAL SALES REVENUE` DESC;
+
+    

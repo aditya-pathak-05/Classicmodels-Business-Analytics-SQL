@@ -50,7 +50,7 @@ To build, test, and document this project, I used the following stack:
 Identify which products and product lines currently hold the highest **potential retail value** tied up in existing stock (`quantityInStock` × `MSRP`) and having **less than 1000** units. Understanding both unit counts and dollar exposure helps management prioritize sales pushes, restocking budgets, and promotional clearances.
 
 #### Visual Analysis
-![Potential Retail Value by Product Code](assets/q1_potential_retail_value.png)
+![Potential Retail Value by Product Code](Assets/q1_potential_retail_value.png)
 
 *(Ranks all 12 low-stock SKUs by potential retail value, color-coded by product line with exact unit counts annotated on each bar.)*
 
@@ -76,7 +76,7 @@ Identify which products and product lines currently hold the highest **potential
 Identify all customer accounts that currently have a **credit limit of `0.00`** or **no assigned sales representative (`salesRepEmployeeNumber IS NULL`)**, and quantify how these unassigned leads are distributed by country. Surfacing these gaps helps sales leadership prioritize territory ownership and unlock dormant B2B revenue.
 
 #### Visual Analysis
-![Unassigned / Zero-Order Customers by Country](assets/q2_unassigned_customers_by_country.png)
+![Unassigned / Zero-Order Customers by Country](Assets/q2_unassigned_customers_by_country.png)
 
 *(Shows the distribution of all 24 unassigned or zero-credit customer accounts across 12 countries, highlighting Germany as the primary concentration hotspot.)*
 
@@ -114,7 +114,7 @@ List all orders that were **not shipped on time (`shippedDate > requiredDate`)**
 Calculate the profit margin percentage `((MSRP - buyPrice) / MSRP) * 100` for every product in the catalog, analyze the overall margin distribution, and identify the **top 5 highest-margin** and **bottom 5 lowest-margin** products.
 
 #### Visual Analysis
-![Pricing Margin Distribution and Top vs Bottom 5 Products](assets/q4_pricing_margin_analysis.png)
+![Pricing Margin Distribution and Top vs Bottom 5 Products](Assets/q4_pricing_margin_analysis.png)
 
 *(Left: Histogram showing the margin distribution across all 110 products with Mean and Median markers. Right: Direct comparison of the 5 highest-margin vs. 5 lowest-margin SKUs.)*
 
@@ -136,7 +136,7 @@ Calculate the profit margin percentage `((MSRP - buyPrice) / MSRP) * 100` for ev
 Calculate the total **billed revenue** per customer from `orderdetails` (`quantityOrdered * priceEach`)—explicitly excluding **`'Cancelled'`** orders—and compare it against actual **cash received** in the `payments` table to identify customers with outstanding balances (`Billed Revenue > Total Paid`).
 
 #### Visual Analysis
-![Outstanding Balances by Customer](assets/q5_outstanding_balances.png)
+![Outstanding Balances by Customer](Assets/q5_outstanding_balances.png)
 
 *(Ranks all 16 customers with unpaid balances by total dollars owed, segmented into High, Medium, and Low risk tiers, with the percentage of billed revenue still unpaid annotated on each bar.)*
 
@@ -181,7 +181,7 @@ Rank all **7 product lines** by **total revenue generated**, **total units sold*
 Rank all **17 sales representatives** by **total sales revenue generated** to identify top performers, benchmark individual contributions against the team average, and spot zero-revenue reps requiring attention or reassignment.
 
 #### Visual Analysis
-![Sales Rep Leaderboard](assets/q7_sales_rep_leaderboard.png)
+![Sales Rep Leaderboard](Assets/q7_sales_rep_leaderboard.png)
 
 *(Ranks all 17 sales reps color-coded by performance tier against the $624.4K active rep average, with exact revenue and share-of-total annotated on each bar.)*
 
@@ -202,7 +202,7 @@ Rank all **17 sales representatives** by **total sales revenue generated** to id
 Calculate the **average number of days to ship an order** (`DATEDIFF(shippedDate, orderDate)`) for each customer country to evaluate fulfillment speed and pinpoint regions experiencing the slowest delivery turnaround.
 
 #### Visual Analysis
-![Shipping Efficiency by Country](assets/q8_shipping_efficiency_by_country.png)
+![Shipping Efficiency by Country](Assets/q8_shipping_efficiency_by_country.png)
 
 *(Ranks all countries by average days to ship, segmented into Slow (≥ 5.0 days), Moderate (3.5 – 4.9 days), and Fast (< 3.5 days) tiers against the 3.83-day average, with customer counts labeled on each bar.)*
 
@@ -223,7 +223,7 @@ Calculate the **average number of days to ship an order** (`DATEDIFF(shippedDate
 Calculate **total monthly revenue and order counts** across all available years (`2003`, `2004`, and `2005` through May) to uncover seasonal patterns, measure year-over-year (YoY) growth, and pinpoint which month consistently drives the largest spike in orders.
 
 #### Visual Analysis
-![Seasonality and Monthly Revenue Trends](assets/q9_monthly_seasonality.png)
+![Seasonality and Monthly Revenue Trends](Assets/q9_monthly_seasonality.png)
 
 *(Compares monthly revenue trajectories for 2003, 2004, and Jan–May 2005, highlighting the recurring November peak season.)*
 
@@ -244,7 +244,7 @@ Calculate **total monthly revenue and order counts** across all available years 
 Using a **CTE (`WITH`)** and the **`LAG()` window function**, display each month's total revenue alongside the previous month's revenue and calculate the exact **Month-over-Month (MoM) percentage growth or drop** to measure sales volatility and momentum.
 
 #### Visual Analysis
-![Month-over-Month Revenue Growth and Drop](assets/q10_mom_revenue_growth.png)
+![Month-over-Month Revenue Growth and Drop](Assets/q10_mom_revenue_growth.png)
 
 *(Diverging bar chart tracking MoM % changes from 2003 to May 2005 — Emerald green marks positive growth months, Crimson red marks contraction months, and January rows show `N/A` due to partitioning by year.)*
 
@@ -266,7 +266,7 @@ Using a **CTE (`WITH`)** and the **`LAG()` window function**, display each month
 Categorize all active customers into three revenue tiers using **`CASE WHEN`** — **`VIP`** (`total spend > $100,000`), **`Regular`** (`$50,000 – $100,000`), and **`Low Value`** (`< $50,000`) — to determine how many accounts sit in each tier and what share of total company revenue each segment generates.
 
 #### Visual Analysis
-![Customer Segmentation Spend Tiers](assets/q11_customer_segmentation.png)
+![Customer Segmentation Spend Tiers](Assets/q11_customer_segmentation.png)
 
 *(Left: Compares each tier's share of total customer count against its share of total revenue. Right: Highlights average revenue per customer across all three segments.)*
 
@@ -287,7 +287,7 @@ Categorize all active customers into three revenue tiers using **`CASE WHEN`** �
 Used the **`DENSE_RANK()`** window function partitioned by `productLine` to identify the **top 3 highest-revenue products** within each of the 7 product lines, helping stakeholders pinpoint category-level flagship SKUs.
 
 #### Visual Analysis
-![Top 3 Best-Selling Products per Product Line](assets/q12_top3_products_per_line.png)
+![Top 3 Best-Selling Products per Product Line](Assets/q12_top3_products_per_line.png)
 
 *(Grouped horizontal bar chart displaying the #1, #2, and #3 revenue-generating SKUs within each product line, sorted by combined top-3 category revenue.)*
 
@@ -307,7 +307,7 @@ Used the **`DENSE_RANK()`** window function partitioned by `productLine` to iden
 Identify which two products are most frequently bought together in the exact same order using a **`SELF JOIN`** to eliminate duplicate reversed pairs and self-pairing — uncovering high-affinity combinations for cross-selling and bundling. *(Analysis covers the **top 100 highest-frequency pairs** out of **1,861 total pairs**.)*
 
 #### Visual Analysis
-![Market Basket Analysis Product Affinity](assets/q13_market_basket_analysis.png)
+![Market Basket Analysis Product Affinity](Assets/q13_market_basket_analysis.png)
 
 *(Left: Frequency distribution of co-purchase counts across the top 100 pairs. Right: Top 10 "anchor" products appearing across the most high-frequency pairs.)*
 
@@ -331,7 +331,7 @@ Identify which two products are most frequently bought together in the exact sam
 Find the date of each customer's **first order**, their **most recent order**, and the number of **days between their last order and the dataset's maximum order date (`2005-05-31`)**. Flag customers who haven't ordered in **over 180 days** as **`Churn Risk`** to measure retention health and prioritize win-back outreach.
 
 #### Visual Analysis
-![Customer Retention and Churn Risk](assets/q14_customer_retention_churn.png)
+![Customer Retention and Churn Risk](Assets/q14_customer_retention_churn.png)
 
 *(Left: Histogram of days elapsed since each customer's last order relative to the 180-day churn threshold. Right: Breakdown of the 98-customer base into Active, At-Risk Churn, and Severe Churn tiers.)*
 
@@ -353,7 +353,7 @@ Find the date of each customer's **first order**, their **most recent order**, a
 Using a **`SELF JOIN`** on the `employees` table (`reportsTo`), list every employee alongside their manager's full name and job title to reconstruct the company hierarchy — then calculate how much **total team revenue** each **Sales Manager** oversees.
 
 #### Visual Analysis
-![Org Chart and Manager Team Revenue Roll-up](assets/q15_org_chart_manager_revenue.png)
+![Org Chart and Manager Team Revenue Roll-up](Assets/q15_org_chart_manager_revenue.png)
 
 *(Left: Total team revenue overseen by each manager and their share of the $9.37M total. Right: Average revenue generated per direct Sales Rep to compare team productivity across regions. \*Note: Mary Patterson's figure reflects her sole direct Sales Rep, Mami Nishi, plus her own direct reports rolling up under VP Sales.)*
 
